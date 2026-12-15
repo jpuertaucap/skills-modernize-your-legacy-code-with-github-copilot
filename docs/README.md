@@ -55,6 +55,18 @@ store student identifiers or define student-specific rules such as tuition,
 fees, holds, account limits, or term-based behavior. The account rules above
 are the only business rules implemented here.
 
+## Node.js accounting application
+
+The consolidated Node.js version is in `src/accounting/index.js`. From that
+directory, run `npm install` once to install prerequisites, then use `npm start`
+to launch it and `npm test` to run its test suite. It uses only Node.js built-in
+modules, so there are no third-party runtime dependencies.
+The application keeps its balance in memory for one process, matching the
+COBOL program, and represents money in integer cents. It also rejects malformed
+or out-of-range amounts and prevents credits from exceeding `999999.99` so an
+invalid transaction cannot corrupt the balance. Use the **Run Node.js
+Accounting App** configuration in VS Code's Run and Debug panel to launch it.
+
 ## Application sequence
 
 ```mermaid
